@@ -20,7 +20,7 @@ const reducedMotion = () =>
  * - Fotos horizontais num cartão vertical aparecem inteiras sobre fundo desfocado (sem cortes).
  * - Tocar na foto abre a galeria em ecrã inteiro nessa mesma foto.
  */
-export default function PhotoSlider({ photos, title, index = 0 }) {
+export default function PhotoSlider({ photos, title, index = 0, onOpen, paused = false }) {
   const { t } = useLang();
   const L = ui.slider;
   const n = photos.length;
@@ -39,7 +39,7 @@ export default function PhotoSlider({ photos, title, index = 0 }) {
   const reduced = useRef(reducedMotion());
 
   const playing =
-    n > 1 && !reduced.current && inView && visible && !hover && !lightbox && Date.now() >= holdUntil;
+    n > 1 && !reduced.current && inView && visible && !hover && !lightbox && !paused && Date.now() >= holdUntil;
 
   const goTo = useCallback(
     (next, manual = true) => {
@@ -94,6 +94,9 @@ export default function PhotoSlider({ photos, title, index = 0 }) {
     if (!seen.has(k)) setSeen((s) => new Set(s).add(k));
   }, [i, n, seen]);
 
+  // Abre a galeria na foto actual (pelo cartão, se ele gerir a galeria, ou aqui mesmo)
+  const openGallery = () => (onOpen ? onOpen(i) : setLightbox(true));
+
   const onTouchStart = (e) => {
     const t = e.touches[0];
     touch.current = { x: t.clientX, y: t.clientY };
@@ -120,7 +123,7 @@ export default function PhotoSlider({ photos, title, index = 0 }) {
       e.preventDefault();
       goTo(i - 1);
     } else if (e.key === "Enter") {
-      setLightbox(true);
+      openGallery();
     }
   };
 
@@ -186,7 +189,7 @@ export default function PhotoSlider({ photos, title, index = 0 }) {
             swiped.current = false;
             return;
           }
-          setLightbox(true);
+          openGallery();
         }}
       />
 
