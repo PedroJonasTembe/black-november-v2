@@ -12,8 +12,9 @@ const reducedMotion = () =>
 /**
  * Slider automático de fotos para os cartões do portefólio.
  * - Troca sozinho a cada 4,5 s com transição em fade; barra de progresso discreta.
- * - Setas, pontos, deslizar no telemóvel e teclado (← →) quando focado.
- * - Pausa ao passar o rato/focar, depois de uma interacção e no botão ❚❚.
+ * - Só as fotos: sem setas, pontos ou contador. No telemóvel pode deslizar o dedo;
+ *   no computador, as teclas ← → funcionam quando o cartão está focado.
+ * - Pausa enquanto o rato está por cima ou o cartão tem foco.
  * - Só anima quando está visível no ecrã e o separador está activo.
  * - Carrega apenas a foto actual e as vizinhas; as restantes só quando forem precisas.
  * - Fotos horizontais num cartão vertical aparecem inteiras sobre fundo desfocado (sem cortes).
@@ -25,7 +26,6 @@ export default function PhotoSlider({ photos, title, index = 0 }) {
   const n = photos.length;
   const [i, setI] = useState(0);
   const [hover, setHover] = useState(false);
-  const [userPaused, setUserPaused] = useState(false);
   const [holdUntil, setHoldUntil] = useState(0);
   const [inView, setInView] = useState(false);
   const [visible, setVisible] = useState(true);
@@ -39,7 +39,7 @@ export default function PhotoSlider({ photos, title, index = 0 }) {
   const reduced = useRef(reducedMotion());
 
   const playing =
-    n > 1 && !reduced.current && inView && visible && !hover && !userPaused && !lightbox && Date.now() >= holdUntil;
+    n > 1 && !reduced.current && inView && visible && !hover && !lightbox && Date.now() >= holdUntil;
 
   const goTo = useCallback(
     (next, manual = true) => {
@@ -189,53 +189,6 @@ export default function PhotoSlider({ photos, title, index = 0 }) {
           setLightbox(true);
         }}
       />
-
-      {n > 1 && (
-        <>
-          <button type="button" className="slider-arrow prev" onClick={() => goTo(i - 1)} aria-label={t(L.prev)}>
-            ‹
-          </button>
-          <button type="button" className="slider-arrow next" onClick={() => goTo(i + 1)} aria-label={t(L.next)}>
-            ›
-          </button>
-
-          <div className="slider-bar">
-            <div className="slider-dots" role="group" aria-label={t(L.choose)}>
-              {photos.map((p, k) => (
-                <button
-                  key={p.src}
-                  type="button"
-                  className={k === i ? "active" : ""}
-                  onClick={() => goTo(k)}
-                  aria-label={`${t(L.photo)} ${k + 1}`}
-                  aria-current={k === i ? "true" : undefined}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              className="slider-pause"
-              onClick={() => setUserPaused((v) => !v)}
-              aria-label={t(userPaused ? L.resume : L.pause)}
-              aria-pressed={userPaused}
-            >
-              {userPaused ? "▶" : "❚❚"}
-            </button>
-          </div>
-
-          {/* Barra de progresso do tempo de cada foto */}
-          <span
-            key={`${i}-${tick}-${playing}`}
-            className="slider-progress"
-            style={{ "--t": `${delay}ms` }}
-            aria-hidden="true"
-          />
-        </>
-      )}
-
-      <span className="slider-count" aria-hidden="true">
-        {i + 1} / {n}
-      </span>
 
       {lightbox && (
         <Lightbox
