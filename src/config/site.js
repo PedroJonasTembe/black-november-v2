@@ -79,10 +79,6 @@ export const portfolio = [
     id: "bn-savethedate",
     eyebrow: L("01 / Save the Date", "01 / Save the Date"),
     title: L("O anúncio que *emociona*.", "The announcement that *moves*."),
-    intro: L(
-      "Vídeos Save the Date em formato vertical, pensados para partilhar no WhatsApp e nas redes sociais e anunciar o grande dia com estilo.",
-      "Vertical Save the Date videos, made to share on WhatsApp and social media and announce the big day in style.",
-    ),
     layout: "story",
     items: [
       {
@@ -115,19 +111,19 @@ export const portfolio = [
         key: "convites1",
         title: L("Convite Crystal", "Crystal Invitation"),
         text: L("Design personalizado e experiência digital.", "Personalised design and digital experience."),
-        media: { src: "/images/convites/phone-crystal.webp", link: "https://internal2.limintso.com/api/convidados/s/ZRmrDL" },
+        media: { src: "/images/convites/screen-crystal.webp", link: "https://internal2.limintso.com/api/convidados/s/ZRmrDL" },
       },
       {
         key: "convites2",
         title: L("Convite Emerald", "Emerald Invitation"),
         text: L("Uma experiência de convite mais completa.", "A more complete invitation experience."),
-        media: { src: "/images/convites/phone-emerald.webp", link: "https://internal2.limintso.com/api/convidados/s/lMFgdm" },
+        media: { src: "/images/convites/screen-emerald.webp", link: "https://internal2.limintso.com/api/convidados/s/lMFgdm" },
       },
       {
         key: "convites3",
         title: L("Convite Diamond", "Diamond Invitation"),
         text: L("Uma apresentação digital premium.", "A premium digital presentation."),
-        media: { src: "/images/convites/phone-diamond.webp", link: "https://internal3.limintso.com/api/convidados/s/LUMyay" },
+        media: { src: "/images/convites/screen-diamond.webp", link: "https://internal3.limintso.com/api/convidados/s/LUMyay" },
       },
     ],
   },
@@ -135,10 +131,6 @@ export const portfolio = [
     id: "bn-pre",
     eyebrow: L("03 / Pre-Wedding", "03 / Pre-Wedding"),
     title: L("Antes do sim, a vossa *história*.", "Before the “I do”, your *story*."),
-    intro: L(
-      "Uma sessão dedicada ao casal, com fotografias e vídeos que celebram a cumplicidade e a emoção antes do grande dia.",
-      "A session dedicated to the couple, with photos and videos that celebrate their bond before the big day.",
-    ),
     layout: "gallery",
     items: [
       {

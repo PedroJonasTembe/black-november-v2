@@ -119,6 +119,13 @@ h3 {
 .section-head.left .title-bar {
   margin-left: 0;
 }
+#bn.js-reveal .section-head .title-bar {
+  width: 0;
+  transition: width 0.9s var(--ease) 0.25s;
+}
+#bn.js-reveal .section-head.is-visible .title-bar {
+  width: 56px;
+}
 .lead {
   margin-top: 20px;
   font-size: clamp(1rem, 1.25vw, 1.08rem);
@@ -174,9 +181,33 @@ h3 {
   transform: translateY(0);
 }
 .btn-red {
+  position: relative;
+  overflow: hidden;
   background: var(--red-grad);
   color: #fff;
   box-shadow: var(--shadow-red);
+}
+/* brilho que atravessa o botão de tempos a tempos */
+.btn-red::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: bnSheen 4.5s ease-in-out 1.5s infinite;
+  pointer-events: none;
+}
+@keyframes bnSheen {
+  0%,
+  70% {
+    left: -60%;
+  }
+  100% {
+    left: 130%;
+  }
 }
 .btn-red:hover {
   box-shadow: 0 16px 34px rgba(211, 33, 40, 0.36);

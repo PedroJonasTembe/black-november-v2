@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLang } from "../../i18n/LanguageContext.jsx";
 import { ui } from "../../i18n/ui.js";
+import PhoneFrame from "./PhoneFrame.jsx";
 
 const PLAY_EVENT = "bn:story-play"; // só um vídeo toca de cada vez
 
@@ -30,9 +31,7 @@ export default function StoryVideo({ src, poster, title }) {
   }, []);
 
   return (
-    <div className="phone-frame">
-      <span className="phone-notch" aria-hidden="true" />
-      <div className="phone-screen">
+    <PhoneFrame variant="video">
         <video
           ref={ref}
           src={src}
@@ -56,7 +55,6 @@ export default function StoryVideo({ src, poster, title }) {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
           </button>
         )}
-      </div>
-    </div>
+    </PhoneFrame>
   );
 }

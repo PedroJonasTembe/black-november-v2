@@ -24,7 +24,7 @@ export default function Countdown() {
         <div className="clock" role="timer" aria-label={t(c.label)}>
           {UNITS.map((k) => (
             <div key={k} className="clock-cell">
-              <b>{String(time[k]).padStart(2, "0")}</b>
+              <b key={time[k]}>{String(time[k]).padStart(2, "0")}</b>
               <small>{t(c[k])}</small>
             </div>
           ))}

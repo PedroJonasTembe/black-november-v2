@@ -53,7 +53,7 @@
   color: var(--muted);
 }
 
-/* ---------- Save the Date: moldura de telemóvel ---------- */
+/* ---------- Moldura de telemóvel (todos os mockups) ---------- */
 .work-grid.story .work {
   text-align: center;
 }
@@ -64,16 +64,29 @@
   margin-inline: auto;
   padding: 11px;
   border-radius: 46px;
-  background: linear-gradient(145deg, #2a2a2a, #0b0b0b);
+  background: linear-gradient(145deg, #2c2c2c, #0b0b0b 60%);
   box-shadow:
     inset 0 0 0 2px #3a3a3a,
+    inset 0 0 0 4px #121212,
     var(--shadow-lg);
-  transition: transform 0.4s var(--ease);
+  transition: transform 0.5s var(--ease);
 }
-@media (hover: hover) {
-  .work:hover .phone-frame {
-    transform: translateY(-8px) rotate(-1deg);
-  }
+.phone-btn {
+  position: absolute;
+  width: 3px;
+  border-radius: 3px;
+  background: #2a2a2a;
+}
+.phone-btn.left {
+  left: -3px;
+  top: 22%;
+  height: 12%;
+  box-shadow: 0 -40px 0 #2a2a2a;
+}
+.phone-btn.right {
+  right: -3px;
+  top: 28%;
+  height: 16%;
 }
 .phone-notch {
   position: absolute;
@@ -82,7 +95,7 @@
   z-index: 3;
   width: 34%;
   height: 22px;
-  margin-left: -17%;
+  transform: translateX(-50%);
   border-radius: 999px;
   background: #0b0b0b;
 }
@@ -92,11 +105,56 @@
   border-radius: 36px;
   overflow: hidden;
   background: #111;
+  isolation: isolate;
 }
-.phone-screen video {
+.phone-frame.tall .phone-screen {
+  aspect-ratio: 9 / 19.5;
+}
+.phone-screen > img,
+.phone-screen > video {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: top center;
+}
+/* reflexo de luz que atravessa o ecrã */
+.phone-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.28) 48%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease);
+}
+@media (hover: hover) {
+  .work:hover .phone-frame {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+  .work:hover .phone-glare {
+    transform: translateX(120%);
+  }
+}
+/* flutuar suave (escalonado entre cartões) */
+@media (min-width: 701px) {
+  .work-grid.story .work:nth-child(2) .phone-frame,
+  .work-grid.phone .work:nth-child(2) .phone-frame {
+    animation: bnIdle 6s ease-in-out infinite;
+  }
+  .work-grid.story .work:nth-child(odd) .phone-frame,
+  .work-grid.phone .work:nth-child(odd) .phone-frame {
+    animation: bnIdle 6s ease-in-out -3s infinite;
+  }
+  .work:hover .phone-frame {
+    animation-play-state: paused;
+  }
+}
+@keyframes bnIdle {
+  50% {
+    translate: 0 -8px;
+  }
 }
 .play-btn {
   position: absolute;
@@ -148,7 +206,7 @@
 }
 .invite-stage {
   position: relative;
-  aspect-ratio: 4 / 4.4;
+  aspect-ratio: 4 / 4.6;
   overflow: hidden;
   background: linear-gradient(180deg, #f6f6f6, #ececec);
   isolation: isolate;
@@ -167,15 +225,22 @@
 .invite-phone {
   position: absolute;
   left: 50%;
-  top: 10%;
-  width: 60%;
+  top: 9%;
+  width: 62%;
   transform: translateX(-50%);
   transition: transform 0.5s var(--ease);
 }
-.invite-phone img {
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 22px 34px rgba(17, 17, 17, 0.25));
+.invite-phone .phone-frame {
+  max-width: none;
+  padding: 7px;
+  border-radius: 34px;
+}
+.invite-phone .phone-screen {
+  border-radius: 28px;
+}
+.invite-phone .phone-notch {
+  top: 13px;
+  height: 15px;
 }
 .invite-cta {
   position: absolute;
@@ -198,7 +263,7 @@
 }
 @media (hover: hover) {
   .work:hover .invite-phone {
-    transform: translate(-50%, -14px);
+    transform: translate(-50%, -10px);
   }
   .work:hover .invite-cta {
     opacity: 1;
@@ -453,6 +518,9 @@
     top: 15px;
     height: 16px;
   }
+  .phone-btn {
+    display: none;
+  }
 }
 @media (max-width: 700px) {
   .work-grid.swipe {
@@ -521,6 +589,21 @@
   background: #eee;
   cursor: zoom-in;
 }
+#bn.js-reveal .photo-mosaic .mosaic-item {
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+}
+#bn.js-reveal .photo-mosaic.is-visible .mosaic-item {
+  opacity: 1;
+  transform: none;
+}
+#bn.js-reveal .photo-mosaic.is-visible .mosaic-item:nth-child(2) { transition-delay: 0.12s; }
+#bn.js-reveal .photo-mosaic.is-visible .mosaic-item:nth-child(3) { transition-delay: 0.24s; }
+#bn.js-reveal .photo-mosaic.is-visible .mosaic-item:nth-child(4) { transition-delay: 0.36s; }
+#bn.js-reveal .photo-mosaic.is-visible .mosaic-item:nth-child(5) { transition-delay: 0.48s; }
 .mosaic-item img {
   width: 100%;
   height: 100%;
