@@ -21,13 +21,6 @@ export const campaign = {
   desconto: 20,
 };
 
-/* Destaques por baixo dos botões do topo */
-export const heroFacts = [
-  { value: `${campaign.desconto}%`, label: L("OFF em todos os combos", "OFF every package") },
-  { value: L("3 em 1", "3 in 1"), label: L("Convite, Pre-Wedding e casamento", "Invitation, pre-wedding & wedding") },
-  { value: campaign.validoAte.slice(0, 5), label: L("Último dia da campanha", "Last day of the campaign") },
-];
-
 /* 4) COMBOS — preço promocional e poupança são calculados a partir dos itens e do desconto */
 export const packagesIntro = {
   eyebrow: L(`${campaign.name} · ${campaign.desconto}% OFF`, `${campaign.name} · ${campaign.desconto}% OFF`),
@@ -116,10 +109,6 @@ export const portfolio = [
     id: "bn-convites",
     eyebrow: L("02 / Web-Convites", "02 / Web-Invitations"),
     title: L("O primeiro olhar sobre o vosso *casamento*.", "The first glimpse of your *wedding*."),
-    intro: L(
-      "Explore exemplos de convites digitais e descubra como a vossa história pode ganhar vida online.",
-      "Explore examples of digital invitations and see how your story can come to life online.",
-    ),
     layout: "phone",
     items: [
       {
@@ -176,10 +165,6 @@ export const portfolio = [
     id: "bn-fotos",
     eyebrow: L("04 / Wedding Photography", "04 / Wedding Photography"),
     title: L("Momentos que ficam *para sempre*.", "Moments that last *forever*."),
-    intro: L(
-      "Dos preparativos à celebração, registamos os detalhes, os encontros e as emoções que tornam cada casamento único.",
-      "From the preparations to the celebration, we capture the details, the encounters and the emotions that make every wedding unique.",
-    ),
     // Mosaico de fotos (estilo RSVP Limïntso): 1 foto grande + as restantes ao lado.
     // As fotos vêm da pasta src/assets/portfolio/casamento-01/ (a 01 é a grande).
     layout: "mosaic",
@@ -225,22 +210,6 @@ export const faq = [
       "Deslocações, horas adicionais e outros serviços fora do combo devem ser confirmados com a equipa comercial.",
       "Travel, extra hours and other services outside the package must be confirmed with our sales team.",
     ),
-  },
-];
-
-/* 7) PASSOS junto ao formulário */
-export const steps = [
-  {
-    title: L("Escolha o combo", "Choose your package"),
-    text: L("Crystal, Emerald ou Diamond — ou peça ajuda para decidir.", "Crystal, Emerald or Diamond — or ask us to help you decide."),
-  },
-  {
-    title: L("Envie o pedido", "Send your request"),
-    text: L("Preencha o formulário e envie a mensagem pelo WhatsApp.", "Fill in the form and send the message via WhatsApp."),
-  },
-  {
-    title: L("Confirme a reserva", "Confirm your booking"),
-    text: L("A equipa confirma a disponibilidade e as condições de pagamento.", "Our team confirms availability and payment terms."),
   },
 ];
 

@@ -12,8 +12,8 @@ const reducedMotion = () =>
 /**
  * Slider automático de fotos para os cartões do portefólio.
  * - Troca sozinho a cada 4,5 s com transição em fade; barra de progresso discreta.
- * - Só as fotos: sem setas, pontos ou contador. No telemóvel pode deslizar o dedo;
- *   no computador, as teclas ← → funcionam quando o cartão está focado.
+ * - Só as fotos: sem setas, pontos ou contador. No computador, as teclas ← →
+ *   funcionam quando o cartão está focado. (No telemóvel o dedo desliza os cartões.)
  * - Pausa enquanto o rato está por cima ou o cartão tem foco.
  * - Só anima quando está visível no ecrã e o separador está activo.
  * - Carrega apenas a foto actual e as vizinhas; as restantes só quando forem precisas.
@@ -34,8 +34,6 @@ export default function PhotoSlider({ photos, title, index = 0, onOpen, paused =
   const [tick, setTick] = useState(0); // força nova contagem após a pausa
   const [firstRun, setFirstRun] = useState(true);
   const rootRef = useRef(null);
-  const touch = useRef(null);
-  const swiped = useRef(false);
   const reduced = useRef(reducedMotion());
 
   const playing =
@@ -97,23 +95,6 @@ export default function PhotoSlider({ photos, title, index = 0, onOpen, paused =
   // Abre a galeria na foto actual (pelo cartão, se ele gerir a galeria, ou aqui mesmo)
   const openGallery = () => (onOpen ? onOpen(i) : setLightbox(true));
 
-  const onTouchStart = (e) => {
-    const t = e.touches[0];
-    touch.current = { x: t.clientX, y: t.clientY };
-    swiped.current = false;
-  };
-  const onTouchEnd = (e) => {
-    if (!touch.current) return;
-    const t = e.changedTouches[0];
-    const dx = t.clientX - touch.current.x;
-    const dy = t.clientY - touch.current.y;
-    touch.current = null;
-    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-      swiped.current = true;
-      goTo(i + (dx < 0 ? 1 : -1));
-    }
-  };
-
   const onKeyDown = (e) => {
     if (e.target !== e.currentTarget) return;
     if (e.key === "ArrowRight") {
@@ -148,8 +129,6 @@ export default function PhotoSlider({ photos, title, index = 0, onOpen, paused =
       onMouseLeave={() => setHover(false)}
       onFocus={(e) => e.currentTarget.contains(document.activeElement) && setHover(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHover(false)}
-      onTouchStart={onTouchStart}
-      onTouchEnd={onTouchEnd}
     >
       <div className="slides" aria-live={playing ? "off" : "polite"}>
         {photos.map((p, k) => {
@@ -185,10 +164,6 @@ export default function PhotoSlider({ photos, title, index = 0, onOpen, paused =
         tabIndex={-1}
         aria-hidden="true"
         onClick={() => {
-          if (swiped.current) {
-            swiped.current = false;
-            return;
-          }
           openGallery();
         }}
       />

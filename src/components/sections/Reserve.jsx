@@ -1,11 +1,10 @@
 import { useState } from "react";
-import { campaign, combos, steps, whatsapp } from "../../config/site.js";
+import { campaign, combos, whatsapp } from "../../config/site.js";
 import { useCampaign } from "../../context/CampaignContext.jsx";
 import { useLang } from "../../i18n/LanguageContext.jsx";
 import { ui } from "../../i18n/ui.js";
 import { buildReservationMessage, isValidWhatsapp, whatsappUrl } from "../../lib/whatsapp.js";
 import Deadline from "../ui/Deadline.jsx";
-import SectionHeading from "../ui/SectionHeading.jsx";
 
 const HELP = "help";
 
@@ -23,11 +22,11 @@ export default function Reserve() {
       return;
     }
     const f = new FormData(e.currentTarget);
-    const combo = f.get("combo") === HELP ? t(r.help) : f.get("combo");
+    const combo = f.get("combo"); // "Crystal" | "Emerald" | "Diamond" | "help"
     const msg = buildReservationMessage(
       {
         nome: String(f.get("nome") || "").trim(),
-        combo,
+        combo: combo === HELP ? null : combo,
         data: f.get("data"),
         local: String(f.get("local") || "").trim(),
       },
@@ -41,22 +40,7 @@ export default function Reserve() {
   return (
     <section className="section reserve" id="bn-reserva">
       <div className="container reserve-layout">
-        <div className="reserve-info">
-          <SectionHeading eyebrow={r.eyebrow} title={r.title} intro={r.intro} align="left" />
-          <ol className="steps">
-            {steps.map((s, i) => (
-              <li key={i} data-reveal style={{ "--i": i }}>
-                <b>{i + 1}</b>
-                <div>
-                  <strong>{t(s.title)}</strong>
-                  <span>{t(s.text)}</span>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <Deadline prefix={`${campaign.desconto}% ${t(r.discountUntil)}`} />
-        </div>
-
+        <Deadline prefix={`${campaign.desconto}% ${t(r.discountUntil)}`} />
         <form className="form-card" onSubmit={onSubmit} data-reveal>
           <div className="form-head">
             <p className="form-title">{t(r.formTitle)}</p>

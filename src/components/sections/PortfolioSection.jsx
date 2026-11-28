@@ -43,8 +43,8 @@ function GalleryWork({ item, title, index }) {
 
 export default function PortfolioSection({ section, alt }) {
   const { t } = useLang();
-  // No telemóvel, vídeos e convites deslizam na horizontal; as galerias (sliders) ficam empilhadas.
-  const swipe = section.layout === "story" || section.layout === "phone";
+  // No telemóvel, vídeos, convites e álbuns do Pre-Wedding deslizam para o lado com o dedo.
+  const swipe = ["story", "phone", "gallery"].includes(section.layout);
 
   return (
     <section className={"section portfolio-section " + section.layout + (alt ? " alt" : "")} id={section.id}>

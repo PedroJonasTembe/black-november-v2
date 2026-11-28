@@ -98,37 +98,8 @@
   gap: 14px;
   margin-top: 8px;
 }
-.facts {
-  list-style: none;
-  padding: 0;
-  margin: 40px 0 26px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-  width: 100%;
-  max-width: 640px;
-}
-.facts li {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: 18px 12px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-}
-.facts strong {
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-  font-weight: 900;
-  line-height: 1.1;
-  color: var(--ink);
-  letter-spacing: -0.02em;
-}
-.facts span {
-  font-size: 12px;
-  line-height: 1.4;
-  color: var(--muted);
+.hero .deadline {
+  margin-top: 28px;
 }
 
 /* Telemóveis inclinados */
@@ -187,9 +158,9 @@
   overflow: hidden;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 28px;
-  padding: clamp(24px, 3vw, 34px) clamp(24px, 4vw, 48px);
+  padding: clamp(22px, 3vw, 32px) clamp(18px, 4vw, 48px);
   border-radius: var(--radius-lg);
   background: var(--ink);
   color: #fff;
@@ -205,21 +176,6 @@
   border-radius: 50%;
   background: radial-gradient(circle, rgba(211, 33, 40, 0.45), transparent 65%);
   pointer-events: none;
-}
-.countdown-text {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.countdown-text strong {
-  font-size: clamp(1.1rem, 2vw, 1.45rem);
-  font-weight: 700;
-  color: #fff;
-}
-.countdown-text span {
-  font-size: 14px;
-  color: #b5b5b5;
 }
 .clock {
   position: relative;
@@ -526,55 +482,14 @@
   background: var(--bg-soft);
 }
 .reserve-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(32px, 6vw, 80px);
-  align-items: start;
-}
-.reserve-info .section-head {
-  margin-bottom: 32px;
-}
-.steps {
-  list-style: none;
-  padding: 0;
-  margin: 0 0 28px;
-  display: grid;
-  gap: 12px;
-}
-.steps li {
   display: flex;
-  gap: 16px;
-  align-items: flex-start;
-  padding: 18px 20px;
-  border-radius: var(--radius);
-  background: #fff;
-  border: 1px solid var(--line);
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
 }
-.steps b {
-  flex: 0 0 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  background: var(--ink);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 800;
-}
-.steps li:first-child b {
-  background: var(--red-grad);
-}
-.steps strong {
-  display: block;
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.steps span {
-  display: block;
-  font-size: 14px;
-  color: var(--text);
-  line-height: 1.55;
+.reserve-layout .form-card {
+  width: 100%;
+  max-width: 620px;
 }
 .form-card {
   display: grid;
@@ -680,8 +595,7 @@
   .plan.featured {
     transform: none;
   }
-  .faq-layout,
-  .reserve-layout {
+  .faq-layout {
     grid-template-columns: 1fr;
   }
   .faq-layout .section-head {
@@ -689,10 +603,6 @@
   }
 }
 @media (max-width: 800px) {
-  .countdown {
-    flex-direction: column;
-    text-align: center;
-  }
 }
 @media (max-width: 680px) {
   .plans {
@@ -722,16 +632,6 @@
   .hero-actions .btn {
     flex: 1 1 100%;
   }
-  .facts {
-    gap: 8px;
-  }
-  .facts li {
-    padding: 14px 6px;
-    border-radius: 16px;
-  }
-  .facts span {
-    font-size: 10.5px;
-  }
   .clock-cell {
     min-width: 0;
     flex: 1;
@@ -744,9 +644,6 @@
   }
   .faq-list details p {
     padding-right: 0;
-  }
-  .steps li {
-    padding: 16px;
   }
 }
 @media (max-width: 380px) {

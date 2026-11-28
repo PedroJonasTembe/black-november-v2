@@ -1,4 +1,4 @@
-import { campaign, heroFacts } from "../../config/site.js";
+import { campaign } from "../../config/site.js";
 import { useLang } from "../../i18n/LanguageContext.jsx";
 import { ui } from "../../i18n/ui.js";
 import Deadline from "../ui/Deadline.jsx";
@@ -41,15 +41,6 @@ export default function Hero() {
             {t(ui.hero.ctaSecondary)}
           </ScrollLink>
         </div>
-
-        <ul className="facts">
-          {heroFacts.map((f, i) => (
-            <li key={i}>
-              <strong>{t(f.value)}</strong>
-              <span>{t(f.label)}</span>
-            </li>
-          ))}
-        </ul>
 
         <Deadline />
       </div>

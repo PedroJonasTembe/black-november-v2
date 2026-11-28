@@ -223,7 +223,6 @@
 }
 .slider {
   outline: none;
-  touch-action: pan-y;
   user-select: none;
 }
 .slider:focus-visible {
@@ -456,11 +455,6 @@
   }
 }
 @media (max-width: 700px) {
-  .work-grid.gallery {
-    grid-template-columns: 1fr;
-    max-width: 480px;
-    margin-inline: auto;
-  }
   .work-grid.swipe {
     display: flex;
     gap: 16px;

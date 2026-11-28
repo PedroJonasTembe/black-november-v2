@@ -72,12 +72,6 @@ export const ui = {
     ),
   },
   reserve: {
-    eyebrow: L("O próximo passo", "Next step"),
-    title: L("Vamos contar a *vossa história*?", "Shall we tell *your story*?"),
-    intro: L(
-      "Escolha o combo, indique a data do casamento e fale com a nossa equipa para confirmar a disponibilidade e as condições de reserva.",
-      "Choose your package, tell us your wedding date and talk to our team to confirm availability and booking terms.",
-    ),
     formTitle: L("Pedido de reserva", "Booking request"),
     formSub: L("Responde em menos de 1 minuto.", "Takes less than a minute."),
     name: L("Nome do casal ou responsável", "Couple's or contact name"),
@@ -102,16 +96,29 @@ export const ui = {
     discountUntil: L("de desconto até", "off until"),
   },
   whatsapp: {
-    hello: L("Olá! Tenho interesse na campanha Black November 2026.", "Hello! I'm interested in the Black November 2026 campaign."),
-    helloExpired: L(
-      "Olá! Gostaria de consultar as condições actuais dos combos de casamento.",
-      "Hello! I'd like to know the current conditions for the wedding packages.",
+    hello: L("Olá, equipa Raízes × Limïntso! 👋", "Hello, Raízes × Limïntso team! 👋"),
+    intro: L(
+      "Vi a campanha *{campaign}* no vosso site e quero reservar o *Combo {combo}* com {pct}% de desconto.",
+      "I saw the *{campaign}* campaign on your website and I'd like to book the *{combo} Package* with {pct}% off.",
+    ),
+    introHelp: L(
+      "Vi a campanha *{campaign}* no vosso site e gostaria de ajuda para escolher o combo ideal para o nosso casamento.",
+      "I saw the *{campaign}* campaign on your website and I'd like help choosing the right package for our wedding.",
+    ),
+    introExpired: L(
+      "Vi os vossos combos de casamento no site e gostaria de saber as condições actuais do *Combo {combo}*.",
+      "I saw your wedding packages on the website and I'd like to know the current conditions for the *{combo} Package*.",
+    ),
+    introExpiredHelp: L(
+      "Vi os vossos combos de casamento no site e gostaria de ajuda para escolher o mais indicado.",
+      "I saw your wedding packages on the website and I'd like help choosing the right one.",
     ),
     name: L("Nome", "Name"),
-    combo: L("Combo", "Package"),
-    date: L("Data", "Date"),
+    date: L("Data do casamento", "Wedding date"),
     place: L("Local", "Location"),
-    tbd: L("Por definir", "To be defined"),
+    tbd: L("ainda por definir", "to be defined"),
+    ask: L("Podem confirmar a disponibilidade e os próximos passos para a reserva?", "Could you confirm availability and the next steps to book?"),
+    thanks: L("Obrigado(a)!", "Thank you!"),
   },
   floating: {
     cta: L("Reservar com 20%", "Book with 20% off"),
