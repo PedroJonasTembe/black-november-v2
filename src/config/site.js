@@ -79,6 +79,7 @@ export const combos = [
       layout "story"   → vídeos verticais em moldura de telemóvel (ficheiros em public/videos/)
       layout "phone"   → mockups de Web-Convites (public/images/convites/)
       layout "gallery" → slider automático com as fotos de src/assets/portfolio/<album>/
+      layout "mosaic"  → mosaico de fotos de um álbum; tocar numa foto abre a galeria
                          (adicionar/remover/reordenar fotos: ver src/lib/albums.js) */
 export const portfolio = [
   {
@@ -154,19 +155,19 @@ export const portfolio = [
       {
         key: "pre1",
         title: L("Ensaio Pre-Wedding 01", "Pre-Wedding Shoot 01"),
-        text: L("Retratos íntimos e cheios de cumplicidade.", "Intimate portraits full of connection."),
+        text: L("Elegância a preto, em estúdio.", "Elegance in black, in the studio."),
         media: { album: "pre-wedding-01" },
       },
       {
         key: "pre2",
         title: L("Ensaio Pre-Wedding 02", "Pre-Wedding Shoot 02"),
-        text: L("Elegância clássica em estúdio.", "Classic elegance in the studio."),
+        text: L("Cumplicidade e brilho em estúdio.", "Connection and sparkle in the studio."),
         media: { album: "pre-wedding-02" },
       },
       {
         key: "pre3",
         title: L("Ensaio Pre-Wedding 03", "Pre-Wedding Shoot 03"),
-        text: L("Um retrato do casal antes do grande dia.", "A portrait of the couple before the big day."),
+        text: L("Ao ar livre, entre escadarias e portas clássicas.", "Outdoors, among grand steps and classic doors."),
         media: { album: "pre-wedding-03" },
       },
     ],
@@ -179,27 +180,12 @@ export const portfolio = [
       "Dos preparativos à celebração, registamos os detalhes, os encontros e as emoções que tornam cada casamento único.",
       "From the preparations to the celebration, we capture the details, the encounters and the emotions that make every wedding unique.",
     ),
-    layout: "gallery",
-    items: [
-      {
-        key: "fotos1",
-        title: L("Casamento 01", "Wedding 01"),
-        text: L("Retratos, primeira dança e celebração.", "Portraits, first dance and celebration."),
-        media: { album: "casamento-01" },
-      },
-      {
-        key: "fotos2",
-        title: L("Casamento 02", "Wedding 02"),
-        text: L("Cerimónia, cortejo e emoções.", "Ceremony, procession and emotions."),
-        media: { album: "casamento-02" },
-      },
-      {
-        key: "fotos3",
-        title: L("Casamento 03", "Wedding 03"),
-        text: L("Celebração ao ar livre e detalhes.", "Outdoor celebration and details."),
-        media: { album: "casamento-03" },
-      },
-    ],
+    // Mosaico de fotos (estilo RSVP Limïntso): 1 foto grande + as restantes ao lado.
+    // As fotos vêm da pasta src/assets/portfolio/casamento-01/ (a 01 é a grande).
+    layout: "mosaic",
+    album: "casamento-01",
+    albumTitle: L("Casamento 01", "Wedding 01"),
+    items: [],
   },
 ];
 

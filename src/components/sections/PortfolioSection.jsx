@@ -4,6 +4,7 @@ import { ui } from "../../i18n/ui.js";
 import { getAlbum } from "../../lib/albums.js";
 import InviteMockup from "../ui/InviteMockup.jsx";
 import Lightbox from "../ui/Lightbox.jsx";
+import PhotoMosaic from "../ui/PhotoMosaic.jsx";
 import PhotoSlider from "../ui/PhotoSlider.jsx";
 import SectionHeading from "../ui/SectionHeading.jsx";
 import StoryVideo from "../ui/StoryVideo.jsx";
@@ -49,6 +50,9 @@ export default function PortfolioSection({ section, alt }) {
     <section className={"section portfolio-section " + section.layout + (alt ? " alt" : "")} id={section.id}>
       <div className="container">
         <SectionHeading eyebrow={section.eyebrow} title={section.title} intro={section.intro} />
+        {section.layout === "mosaic" ? (
+          <PhotoMosaic photos={getAlbum(section.album)} title={t(section.albumTitle)} />
+        ) : (
         <div className={"work-grid " + section.layout + (swipe ? " swipe" : "")}>
           {section.items.map((item, i) => {
             const title = t(item.title);
@@ -70,6 +74,7 @@ export default function PortfolioSection({ section, alt }) {
             );
           })}
         </div>
+        )}
         {swipe && <p className="swipe-hint">{t(ui.portfolio.swipe)} →</p>}
       </div>
     </section>
