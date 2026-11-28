@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { brand } from "../../config/site.js";
 import { useLang } from "../../i18n/LanguageContext.jsx";
 import { ui } from "../../i18n/ui.js";
@@ -6,6 +6,7 @@ import { useActiveSection } from "../../hooks/useActiveSection.js";
 import { useScrollProgress } from "../../hooks/useScrollProgress.js";
 import { scrollToId } from "../../lib/scroll.js";
 import LangSwitch from "../ui/LangSwitch.jsx";
+import MobileMenu from "./MobileMenu.jsx";
 import ScrollLink from "../ui/ScrollLink.jsx";
 
 const NAV = [
@@ -20,6 +21,8 @@ export default function Header() {
   const { t } = useLang();
   const barRef = useRef(null);
   const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
   const active = useActiveSection(OBSERVED);
   useScrollProgress(barRef);
 
@@ -64,8 +67,23 @@ export default function Header() {
             {t(ui.nav.reserve)}
           </ScrollLink>
         </div>
+
+        {/* Telemóvel/tablet: só o ícone ☰, o resto fica no menu lateral */}
+        <button
+          type="button"
+          className="burger"
+          onClick={() => setMenuOpen(true)}
+          aria-label={t(ui.nav.open)}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-menu"
+        >
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+          </svg>
+        </button>
       </div>
       <span className="header-progress" ref={barRef} aria-hidden="true" />
+      <MobileMenu open={menuOpen} onClose={closeMenu} nav={NAV} active={active} />
     </header>
   );
 }

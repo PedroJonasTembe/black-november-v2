@@ -10,6 +10,8 @@ export const ui = {
     portfolio: L("Portefólio", "Portfolio"),
     faq: L("FAQ", "FAQ"),
     reserve: L("Reservar", "Book now"),
+    open: L("Abrir menu", "Open menu"),
+    close: L("Fechar menu", "Close menu"),
     home: L("Ir para o início", "Go to top"),
     language: L("Idioma", "Language"),
     langPt: L("Português", "Portuguese"),
