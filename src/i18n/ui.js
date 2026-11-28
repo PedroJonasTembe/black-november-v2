@@ -18,11 +18,6 @@ export const ui = {
   hero: {
     pill: L("Uma campanha especial para os noivos", "A special campaign for couples"),
     off: L("de desconto nos combos de casamento", "off our wedding packages"),
-    title: L("O seu grande dia *começa aqui*.", "Your big day *starts here*."),
-    copy: L(
-      "Do primeiro anúncio ao último abraço, transformamos a vossa história em memórias que duram para sempre. Convite digital, fotografia e vídeo de casamento num único combo.",
-      "From the first announcement to the last embrace, we turn your story into memories that last forever. Digital invitation, wedding photography and film in a single package.",
-    ),
     ctaPrimary: L("Explorar os combos", "Explore packages"),
     ctaSecondary: L("Ver os nossos trabalhos", "See our work"),
     validUntil: L("Válido até", "Valid until"),

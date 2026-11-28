@@ -28,42 +28,6 @@ export const heroFacts = [
   { value: campaign.validoAte.slice(0, 5), label: L("Último dia da campanha", "Last day of the campaign") },
 ];
 
-/* 3) SERVIÇOS — "Do convite às memórias" */
-export const servicesIntro = {
-  eyebrow: L("Uma história. Uma experiência completa.", "One story. One complete experience."),
-  title: L("Do convite às *memórias*.", "From invitation to *memories*."),
-  intro: L(
-    "Reunimos a criatividade da Raízes e a experiência digital da Limïntso para acompanhar os momentos mais importantes da vossa história.",
-    "We bring together Raízes' creativity and Limïntso's digital expertise to accompany the most important moments of your story.",
-  ),
-};
-export const services = [
-  {
-    n: "01",
-    title: L("Anuncie o grande dia", "Announce the big day"),
-    text: L(
-      "Um Save the Date em vídeo e um Web-Convite personalizado para partilhar a alegria com os convidados.",
-      "A Save the Date video and a personalised Web-Invitation to share the joy with your guests.",
-    ),
-  },
-  {
-    n: "02",
-    title: L("Celebre a vossa história", "Celebrate your story"),
-    text: L(
-      "Uma sessão Pre-Wedding com fotografia e vídeo para guardar a essência do casal.",
-      "A pre-wedding session with photography and film to capture the essence of the couple.",
-    ),
-  },
-  {
-    n: "03",
-    title: L("Reviva cada momento", "Relive every moment"),
-    text: L(
-      "Cobertura profissional de fotografia e vídeo no dia do casamento, para recordar o que realmente importa.",
-      "Professional photo and video coverage on your wedding day, to remember what truly matters.",
-    ),
-  },
-];
-
 /* 4) COMBOS — preço promocional e poupança são calculados a partir dos itens e do desconto */
 export const packagesIntro = {
   eyebrow: L(`${campaign.name} · ${campaign.desconto}% OFF`, `${campaign.name} · ${campaign.desconto}% OFF`),

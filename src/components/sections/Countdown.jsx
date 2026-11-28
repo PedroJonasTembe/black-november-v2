@@ -18,7 +18,8 @@ export default function Countdown() {
   }, [time.expired, expired, setExpired]);
 
   return (
-    <div className="container countdown-wrap">
+    <div className="countdown-zone">
+      <div className="container countdown-wrap">
       <div className="countdown" data-reveal>
         <div className="countdown-text">
           <strong>{t(time.expired ? c.ended : c.label)}</strong>
@@ -32,6 +33,7 @@ export default function Countdown() {
             </div>
           ))}
         </div>
+      </div>
       </div>
     </div>
   );

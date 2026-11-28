@@ -2,7 +2,6 @@ import { campaign, heroFacts } from "../../config/site.js";
 import { useLang } from "../../i18n/LanguageContext.jsx";
 import { ui } from "../../i18n/ui.js";
 import Deadline from "../ui/Deadline.jsx";
-import RichText from "../ui/RichText.jsx";
 import ScrollLink from "../ui/ScrollLink.jsx";
 
 export default function Hero() {
@@ -33,11 +32,6 @@ export default function Hero() {
           </span>
           <span className="offer-text">{t(ui.hero.off)}</span>
         </div>
-
-        <h2 className="hero-title">
-          <RichText text={t(ui.hero.title)} />
-        </h2>
-        <p className="hero-copy">{t(ui.hero.copy)}</p>
 
         <div className="hero-actions">
           <ScrollLink className="btn btn-red" to="bn-combos">

@@ -7,7 +7,6 @@ import Footer from "./components/layout/Footer.jsx";
 import FloatingCta from "./components/layout/FloatingCta.jsx";
 import Hero from "./components/sections/Hero.jsx";
 import Countdown from "./components/sections/Countdown.jsx";
-import Services from "./components/sections/Services.jsx";
 import Packages from "./components/sections/Packages.jsx";
 import Portfolio from "./components/sections/Portfolio.jsx";
 import Faq from "./components/sections/Faq.jsx";
@@ -22,7 +21,6 @@ function Page() {
       <main>
         <Hero />
         <Countdown />
-        <Services />
         <Packages />
         <Portfolio />
         <Faq />
