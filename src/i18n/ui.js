@@ -86,8 +86,8 @@ export const ui = {
     required: L("obrigatório", "required"),
     ok: L("Abrimos o WhatsApp com o seu pedido. Toque em Enviar para concluir.", "We opened WhatsApp with your request. Tap Send to finish."),
     noNumber: L(
-      "Contacto WhatsApp ainda não configurado. Defina VITE_WHATSAPP_NUMBER na Vercel ou o número em src/config/site.js.",
-      "WhatsApp number not configured yet. Set VITE_WHATSAPP_NUMBER on Vercel or the number in src/config/site.js.",
+      "Contacto WhatsApp ainda não configurado. Defina o número em src/config/site.js.",
+      "WhatsApp number not configured yet. Set the number in src/config/site.js.",
     ),
     note: L(
       "Ainda não sabe a data ou o local? Deixe em branco — a equipa ajuda a definir. O pedido não constitui uma reserva confirmada; os dados só são enviados quando enviar a mensagem no WhatsApp.",

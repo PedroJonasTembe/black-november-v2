@@ -17,8 +17,7 @@ npm run preview  # testa a versão de produção
 1. Crie um repositório no GitHub e envie esta pasta (`git init`, `git add .`, `git commit`, `git push`).
 2. Na Vercel: **Add New → Project → Import** o repositório. A Vercel detecta o Vite sozinha
    (build `npm run build`, saída `dist`, já definido em `vercel.json`).
-3. Em **Settings → Environment Variables** crie `VITE_WHATSAPP_NUMBER` com o número
-   (só dígitos, ex.: `258841234567`) e faça **Redeploy**.
+3. O número de WhatsApp está em `src/config/site.js` (não é preciso configurar variáveis na Vercel).
 4. (Opcional) **Settings → Domains** para ligar o seu domínio.
 
 Cada `git push` publica automaticamente uma nova versão.
@@ -40,7 +39,7 @@ Quase tudo está num único ficheiro: **`src/config/site.js`** (substitui o anti
 
 | O que mudar | Onde |
 |---|---|
-| Número de WhatsApp | variável `VITE_WHATSAPP_NUMBER` na Vercel (ou `WHATSAPP_FALLBACK`) |
+| Número de WhatsApp | `whatsapp` no topo de `src/config/site.js` |
 | Data de fim do contador, "válido até", % de desconto | `campaign` |
 | Combos e preços (promoção e poupança são calculadas) | `combos` |
 | Fotos, convites, filmes, links das galerias | `portfolio` |

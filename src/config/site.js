@@ -6,11 +6,11 @@
    ========================================================================== */
 const L = (pt, en) => ({ pt, en });
 
-/* 1) WHATSAPP — número internacional, só dígitos, sem "+" nem espaços (ex.: "258841234567").
-      Pode deixar "" aqui e definir VITE_WHATSAPP_NUMBER na Vercel. */
-const WHATSAPP_FALLBACK = "258852932223"; // +258 85 293 2223
-
-export const whatsapp = String(import.meta.env.VITE_WHATSAPP_NUMBER || WHATSAPP_FALLBACK).replace(/\D/g, "");
+/* 1) WHATSAPP — número que recebe os pedidos dos clientes.
+      Só dígitos, com o indicativo 258, sem "+" nem espaços.
+      Para mudar o número no futuro, altere apenas o valor abaixo.
+      (As variáveis da Vercel são ignoradas: manda sempre este número.) */
+export const whatsapp = "258852932223"; // +258 85 293 2223
 
 /* 2) CAMPANHA */
 export const campaign = {
@@ -117,7 +117,7 @@ export const portfolio = [
         key: "convites2",
         title: L("Convite Emerald", "Emerald Invitation"),
         text: L("Uma experiência de convite mais completa.", "A more complete invitation experience."),
-        media: { src: "/images/convites/screen-emerald.webp", link: "https://internal2.limintso.com/api/convidados/s/lMFgdm" },
+        media: { src: "/images/convites/screen-emerald.webp", link: "https://in.limintso.com/smw/" },
       },
       {
         key: "convites3",
