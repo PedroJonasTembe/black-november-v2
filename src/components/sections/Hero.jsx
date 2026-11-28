@@ -1,4 +1,4 @@
-import { campaign } from "../../config/site.js";
+import { campaign, heroScreens } from "../../config/site.js";
 import { useLang } from "../../i18n/LanguageContext.jsx";
 import { ui } from "../../i18n/ui.js";
 import Deadline from "../ui/Deadline.jsx";
@@ -15,12 +15,12 @@ export default function Hero() {
       {/* Mockups inclinados (estilo Limïntso) — só em ecrãs largos */}
       <div className="hero-phone left" aria-hidden="true">
         <PhoneFrame variant="tall">
-          <img src="/images/convites/screen-crystal.webp" alt="" width="510" height="1109" />
+          <img src={heroScreens.left} alt="" width="510" height="1109" />
         </PhoneFrame>
       </div>
       <div className="hero-phone right" aria-hidden="true">
         <PhoneFrame variant="tall">
-          <img src="/images/convites/screen-emerald.webp" alt="" width="510" height="1109" />
+          <img src={heroScreens.right} alt="" width="510" height="1109" />
         </PhoneFrame>
       </div>
 

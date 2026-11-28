@@ -4,6 +4,12 @@
    Altere apenas o que está entre aspas. Não apague vírgulas, chaves ou aspas.
    Depois de guardar: git add -A · git commit · git push (a Vercel publica sozinha).
    ========================================================================== */
+// Ecrãs dos Web-Convites: importados para o build dar-lhes um nome único a cada alteração
+// (assim o browser dos visitantes mostra sempre a versão mais recente).
+import screenCrystal from "../assets/convites/screen-crystal.webp";
+import screenEmerald from "../assets/convites/screen-emerald.webp";
+import screenDiamond from "../assets/convites/screen-diamond.webp";
+
 const L = (pt, en) => ({ pt, en });
 
 /* 1) WHATSAPP — número que recebe os pedidos dos clientes.
@@ -70,7 +76,7 @@ export const combos = [
 
 /* 5) PORTEFÓLIO
       layout "story"   → vídeos verticais em moldura de telemóvel (ficheiros em public/videos/)
-      layout "phone"   → mockups de Web-Convites (public/images/convites/)
+      layout "phone"   → mockups de Web-Convites (ecrãs em src/assets/convites/, importados no topo)
       layout "gallery" → slider automático com as fotos de src/assets/portfolio/<album>/
       layout "mosaic"  → mosaico de fotos de um álbum; tocar numa foto abre a galeria
                          (adicionar/remover/reordenar fotos: ver src/lib/albums.js) */
@@ -111,19 +117,19 @@ export const portfolio = [
         key: "convites1",
         title: L("Convite Crystal", "Crystal Invitation"),
         text: L("Design personalizado e experiência digital.", "Personalised design and digital experience."),
-        media: { src: "/images/convites/screen-crystal.webp", link: "https://internal2.limintso.com/api/convidados/s/ZRmrDL" },
+        media: { src: screenCrystal, link: "https://internal2.limintso.com/api/convidados/s/ZRmrDL" },
       },
       {
         key: "convites2",
         title: L("Convite Emerald", "Emerald Invitation"),
         text: L("Uma experiência de convite mais completa.", "A more complete invitation experience."),
-        media: { src: "/images/convites/screen-emerald.webp", link: "https://in.limintso.com/smw/" },
+        media: { src: screenEmerald, link: "https://in.limintso.com/smw/" },
       },
       {
         key: "convites3",
         title: L("Convite Diamond", "Diamond Invitation"),
         text: L("Uma apresentação digital premium.", "A premium digital presentation."),
-        media: { src: "/images/convites/screen-diamond.webp", link: "https://in.limintso.com/mew-2" },
+        media: { src: screenDiamond, link: "https://in.limintso.com/mew-2" },
       },
     ],
   },
@@ -211,3 +217,6 @@ export const brand = {
   footerLine: "Raízes Agência Digital × Limïntso Web-Convites",
   country: L("Moçambique", "Mozambique"),
 };
+
+/* Ecrãs usados nos telemóveis inclinados do topo */
+export const heroScreens = { left: screenCrystal, right: screenEmerald };
